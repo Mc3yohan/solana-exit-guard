@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: solana-exit-guard
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: COINGECKO_PRO_API_KEY
+        sync: false
+      - key: SOLANA_RPC_URL
+        value: https://api.mainnet-beta.solana.com
+      - key: MAX_QUOTE_AGE_SECONDS
+        value: "600"
