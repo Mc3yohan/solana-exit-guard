@@ -19,6 +19,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
       - name: Run deterministic unit and guardrail tests
-        run: pytest -v
+        run: python -m pytest -v
       - name: Compile check
         run: python -m compileall -q app tests
